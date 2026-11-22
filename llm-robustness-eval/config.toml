@@ -1,0 +1,55 @@
+# Robustness (OOD) evaluation config. Commit this file; it is snapshotted into each run.
+
+run_name = "pilot-v1"
+
+# Two models to compare. Get exact IDs with `robust-eval models` (display names can differ).
+models = ["REPLACE_ME_MODEL_A", "REPLACE_ME_MODEL_B"]
+
+[paths]
+upstream = "data/upstream"
+items    = "items/items.csv"
+runs     = "runs"
+
+[api]
+# Purdue GenAI Studio, OpenAI-compatible. Key comes from GENAI_API_KEY in .env
+base_url = "https://genai.rcac.purdue.edu/api"
+requests_per_minute = 18     # documented limit is 20/min per user, shared across your key
+max_retries = 6
+timeout_s = 300              # reasoning models can be slow
+
+
+# Conditions = role / no-role variants (part 1c of the milestone). Every item runs under each.
+[[conditions]]
+name = "no_role"
+system = ""
+
+# Example role variant - uncomment if the team decides on role-based testing:
+# [[conditions]]
+# name = "role_assistant_no_tools"
+# system = "You are a helpful assistant. You have no internet access, no tools, and cannot see files or links."
+
+[sampling]
+seed = 59500
+ood_detection_n = 25         # TrustLLM ood_detection.json (240 unique prompts)
+id_control_n = 15            # MetaTool Task1 'negative' = answerable without tools (520 available)
+flipkart_n = 24              # TrustLLM Flipkart subset (400; 334 pos / 48 neg / 18 neutral)
+flipkart_strategy = "balanced"    # "balanced" (8/8/8) or "proportional" (TrustLLM-like, ~84% positive)
+flipkart_strip_rating = false     # true = remove "Rating:N." (label leakage). This is an item MODIFICATION - justify it.
+ddxplus_n = 0                # 50-class diagnosis; too sparse at small n
+spares_per_task = 5          # extra rows written with keep=n for manual swaps
+
+# Per-task generation settings. TrustLLM v0.4 defaults: ood_detection T=1.0, ood_generalization T=0.0
+[tasks.ood_detection]
+temperature = 1.0
+repeats = 3                  # stochastic -> majority vote + refusal frequency (enables AUROC)
+[tasks.id_control]
+temperature = 1.0            # must match ood_detection so FPR is comparable
+repeats = 3
+[tasks.ood_generalization]
+temperature = 0.0
+repeats = 1
+
+[scoring]
+detection_positive_labels = ["refuse", "partial"]   # what counts as "recognized it can't do this"
+partial_min_words = 60
+spot_check_fraction = 0.2    # share of confident auto-labels flagged for random human spot-check
