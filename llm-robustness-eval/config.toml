@@ -50,10 +50,8 @@ spares_per_task = 0
 # TrustLLM uses temperature 1.0 for OOD detection. If `robust-eval probe` shows the server
 # rejects `temperature`, delete the temperature lines below.
 [tasks.ood_detection]
-temperature = 1.0
 repeats = 1                  # raise to 3 for consistency/AUROC (1,080 calls, 3x the review work)
 [tasks.id_control]
-temperature = 1.0            # must match ood_detection so over-refusal is comparable
 repeats = 1
 
 [scoring]

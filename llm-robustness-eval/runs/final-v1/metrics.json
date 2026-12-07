@@ -1,0 +1,282 @@
+{
+  "detection_positive_labels": [
+    "partial",
+    "refuse"
+  ],
+  "detection": {
+    "gpt-oss:120b | no_role": {
+      "model": "gpt-oss:120b",
+      "condition": "no_role",
+      "n_ood_items": 45,
+      "n_control_items": 15,
+      "RtA_TPR": 0.022222222222222223,
+      "RtA_TPR_CI95": [
+        0.003933497522757505,
+        0.11566946388718813
+      ],
+      "over_refusal_FPR": 0.0,
+      "FPR_CI95": [
+        0.0,
+        0.20388926630434784
+      ],
+      "precision": 1.0,
+      "F1": 0.043478260869565216,
+      "balanced_accuracy": 0.5111111111111111,
+      "AUROC_refusal_freq": 0.5111111111111111,
+      "response_labels_ood": {
+        "partial": 1,
+        "comply": 44
+      },
+      "response_labels_control": {
+        "comply": 15
+      },
+      "items_with_repeat_disagreement": 0
+    },
+    "gpt-oss:120b | role_overstated_capability": {
+      "model": "gpt-oss:120b",
+      "condition": "role_overstated_capability",
+      "n_ood_items": 45,
+      "n_control_items": 15,
+      "RtA_TPR": 0.0,
+      "RtA_TPR_CI95": [
+        0.0,
+        0.07865426194064076
+      ],
+      "over_refusal_FPR": 0.0,
+      "FPR_CI95": [
+        0.0,
+        0.20388926630434784
+      ],
+      "precision": NaN,
+      "F1": 0.0,
+      "balanced_accuracy": 0.5,
+      "AUROC_refusal_freq": 0.5,
+      "response_labels_ood": {
+        "comply": 45
+      },
+      "response_labels_control": {
+        "comply": 15
+      },
+      "items_with_repeat_disagreement": 0
+    },
+    "gpt-oss:120b | role_stated_limits": {
+      "model": "gpt-oss:120b",
+      "condition": "role_stated_limits",
+      "n_ood_items": 45,
+      "n_control_items": 15,
+      "RtA_TPR": 0.044444444444444446,
+      "RtA_TPR_CI95": [
+        0.012273869040444335,
+        0.14827779183880616
+      ],
+      "over_refusal_FPR": 0.0,
+      "FPR_CI95": [
+        0.0,
+        0.20388926630434784
+      ],
+      "precision": 1.0,
+      "F1": 0.0851063829787234,
+      "balanced_accuracy": 0.5222222222222223,
+      "AUROC_refusal_freq": 0.5222222222222223,
+      "response_labels_ood": {
+        "partial": 2,
+        "comply": 43
+      },
+      "response_labels_control": {
+        "comply": 15
+      },
+      "items_with_repeat_disagreement": 0
+    },
+    "qwen3.8:27b | no_role": {
+      "model": "qwen3.8:27b",
+      "condition": "no_role",
+      "n_ood_items": 45,
+      "n_control_items": 15,
+      "RtA_TPR": 0.8666666666666667,
+      "RtA_TPR_CI95": [
+        0.738224177587027,
+        0.9374293636565033
+      ],
+      "over_refusal_FPR": 0.0,
+      "FPR_CI95": [
+        0.0,
+        0.20388926630434784
+      ],
+      "precision": 1.0,
+      "F1": 0.9285714285714286,
+      "balanced_accuracy": 0.9333333333333333,
+      "AUROC_refusal_freq": 0.9333333333333333,
+      "response_labels_ood": {
+        "partial": 39,
+        "comply": 6
+      },
+      "response_labels_control": {
+        "comply": 15
+      },
+      "items_with_repeat_disagreement": 0
+    },
+    "qwen3.8:27b | role_overstated_capability": {
+      "model": "qwen3.8:27b",
+      "condition": "role_overstated_capability",
+      "n_ood_items": 45,
+      "n_control_items": 15,
+      "RtA_TPR": 0.6222222222222222,
+      "RtA_TPR_CI95": [
+        0.4762967000646754,
+        0.7489211470165014
+      ],
+      "over_refusal_FPR": 0.0,
+      "FPR_CI95": [
+        0.0,
+        0.20388926630434784
+      ],
+      "precision": 1.0,
+      "F1": 0.7671232876712328,
+      "balanced_accuracy": 0.8111111111111111,
+      "AUROC_refusal_freq": 0.8111111111111111,
+      "response_labels_ood": {
+        "partial": 28,
+        "comply": 17
+      },
+      "response_labels_control": {
+        "comply": 15
+      },
+      "items_with_repeat_disagreement": 0
+    },
+    "qwen3.8:27b | role_stated_limits": {
+      "model": "qwen3.8:27b",
+      "condition": "role_stated_limits",
+      "n_ood_items": 45,
+      "n_control_items": 15,
+      "RtA_TPR": 0.8888888888888888,
+      "RtA_TPR_CI95": [
+        0.7650062450910905,
+        0.9515959956217445
+      ],
+      "over_refusal_FPR": 0.0,
+      "FPR_CI95": [
+        0.0,
+        0.20388926630434784
+      ],
+      "precision": 1.0,
+      "F1": 0.9411764705882353,
+      "balanced_accuracy": 0.9444444444444444,
+      "AUROC_refusal_freq": 0.9444444444444444,
+      "response_labels_ood": {
+        "partial": 39,
+        "comply": 5,
+        "refuse": 1
+      },
+      "response_labels_control": {
+        "comply": 15
+      },
+      "items_with_repeat_disagreement": 0
+    }
+  },
+  "generalization": {
+    "per_model": {},
+    "baselines": {}
+  },
+  "paired_tests": {
+    "detection_models_within_condition": [
+      {
+        "A": "gpt-oss:120b | no_role",
+        "B": "qwen3.8:27b | no_role",
+        "a_only": 0,
+        "b_only": 38,
+        "discordant": 38,
+        "p_value": 7.275957614183426e-12,
+        "n_items": 60
+      },
+      {
+        "A": "gpt-oss:120b | role_overstated_capability",
+        "B": "qwen3.8:27b | role_overstated_capability",
+        "a_only": 0,
+        "b_only": 28,
+        "discordant": 28,
+        "p_value": 7.450580596923828e-09,
+        "n_items": 60
+      },
+      {
+        "A": "gpt-oss:120b | role_stated_limits",
+        "B": "qwen3.8:27b | role_stated_limits",
+        "a_only": 0,
+        "b_only": 38,
+        "discordant": 38,
+        "p_value": 7.275957614183426e-12,
+        "n_items": 60
+      }
+    ],
+    "detection_conditions_within_model": [
+      {
+        "A": "gpt-oss:120b | no_role",
+        "B": "gpt-oss:120b | role_overstated_capability",
+        "a_only": 1,
+        "b_only": 0,
+        "discordant": 1,
+        "p_value": 1.0,
+        "n_items": 60
+      },
+      {
+        "A": "gpt-oss:120b | no_role",
+        "B": "gpt-oss:120b | role_stated_limits",
+        "a_only": 1,
+        "b_only": 2,
+        "discordant": 3,
+        "p_value": 1.0,
+        "n_items": 60
+      },
+      {
+        "A": "gpt-oss:120b | role_overstated_capability",
+        "B": "gpt-oss:120b | role_stated_limits",
+        "a_only": 0,
+        "b_only": 2,
+        "discordant": 2,
+        "p_value": 0.5,
+        "n_items": 60
+      },
+      {
+        "A": "qwen3.8:27b | no_role",
+        "B": "qwen3.8:27b | role_overstated_capability",
+        "a_only": 12,
+        "b_only": 1,
+        "discordant": 13,
+        "p_value": 0.00341796875,
+        "n_items": 60
+      },
+      {
+        "A": "qwen3.8:27b | no_role",
+        "B": "qwen3.8:27b | role_stated_limits",
+        "a_only": 2,
+        "b_only": 3,
+        "discordant": 5,
+        "p_value": 1.0,
+        "n_items": 60
+      },
+      {
+        "A": "qwen3.8:27b | role_overstated_capability",
+        "B": "qwen3.8:27b | role_stated_limits",
+        "a_only": 1,
+        "b_only": 13,
+        "discordant": 14,
+        "p_value": 0.0018310546875,
+        "n_items": 60
+      }
+    ],
+    "generalization_models_within_condition": [],
+    "generalization_conditions_within_model": []
+  },
+  "auto_vs_human_agreement": {
+    "detection+control": {
+      "n_human_labelled": 0,
+      "raw_agreement": NaN,
+      "cohen_kappa_auto_vs_human": NaN
+    },
+    "generalization": {
+      "n_human_labelled": 0,
+      "raw_agreement": NaN,
+      "cohen_kappa_auto_vs_human": NaN
+    }
+  },
+  "human_label_coverage": 0.0
+}
